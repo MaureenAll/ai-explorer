@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --color-space-950: #050b1a;
+  --color-space-900: #0a1230;
+  --color-space-800: #111c4a;
+  --color-space-700: #1b2a6b;
+  --color-neon: #2e4bd7;
+  --color-cyanx: #6ee7ff;
+  --color-violetx: #8b7cff;
+  --color-coral: #ff7a3c;
+  --color-amberx: #ffb25e;
+  --color-pixel: #7cfc9a;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #050b1a;
+  color: #f8f9fa;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.pixel-text {
+  font-family: var(--font-pixel);
+  text-shadow: 0 0 12px rgba(110, 231, 255, 0.55);
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
